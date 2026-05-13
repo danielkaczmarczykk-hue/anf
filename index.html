@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANF — Akademia Niezwykłego Fryzjera | Daniel Kaczmarczyk</title>
+<meta name="description" content="Szkolenia fryzjerskie prowadzone przez Daniela Kaczmarczyka. Loki, siwizna, korekty kolorystyczne. Dla fryzjerów 0–5 lat. Poznań i cała Polska.">
+
+<!-- FONTY — możesz zmienić na inne w Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   KOLORY — zmień tu, żeby zmienić paletę na całej stronie
+   ============================================================ */
+:root {
+    --bg:          #0A0907;    /* główne tło */
+    --bg-card:     #12100C;    /* tło kart / sekcji */
+    --bg-elevated: #1A1710;    /* tło wyróżnione */
+    --gold:        #C9A961;    /* główny akcent */
+    --gold-light:  #E0C384;    /* jaśniejsze złoto */
+    --gold-deep:   #8B7340;    /* ciemniejsze złoto */
+    --gold-glow:   rgba(201, 169, 97, 0.12);
+    --cream:       #F4EDDD;    /* tekst główny */
+    --cream-soft:  #B8AC92;    /* tekst drugorzędny */
+    --cream-mute:  #7A7060;    /* tekst wyciszony */
+    --line:        rgba(201, 169, 97, 0.15);
+    --white:       #FFFFFF;
+}
+
+/* ============================================================
+   RESET + BAZOWE STYLE
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+/* Klasa do kursywy złotej — używaj jako <em class="accent"> lub <span class="accent serif"> */
+.serif { font-family: 'Bodoni Moda', Georgia, serif; }
+.accent { color: var(--gold); }
+.italic { font-style: italic; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* Subtelne ziarno na tle */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* ============================================================
+   PRZYCISKI — .btn .btn-outline .btn-gold
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn .arrow { transition: transform 0.25s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--bg);
+}
+.btn-gold:hover { background: var(--gold-light); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    padding: 12.5px 26.5px;
+}
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+.btn-white {
+    background: var(--cream);
+    color: var(--bg);
+}
+.btn-white:hover { background: var(--white); }
+
+/* Zielona wersja tagów */
+.tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--gold-glow);
+    color: var(--gold);
+    border: 1px solid var(--line);
+}
+
+
+/* ============================================================
+   NAWIGACJA
+   ============================================================ */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 9, 7, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+nav .row {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* LOGO w nawigacji — wariant V2 (lockup poziomy) */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.nav-logo .mark {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    line-height: 1;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 2px;
+}
+.nav-logo .divider {
+    width: 1px;
+    height: 28px;
+    background: var(--line);
+}
+.nav-logo .text {
+    line-height: 1.15;
+}
+.nav-logo .text .t1 {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.nav-logo .text .t2 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 15px;
+    color: var(--cream);
+}
+.nav-logo .text .t2 em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+nav ul a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cream-soft);
+    transition: color 0.3s;
+}
+nav ul a:hover { color: var(--gold); }
+
+@media (max-width: 880px) {
+    nav ul { display: none; }
+    .nav-logo .divider, .nav-logo .text { display: none; }
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+}
+/* Złoty glow w tle */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 169, 97, 0.08) 0%, transparent 70%);
+    filter: blur(60px);
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero .pre {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6.5vw, 80px);
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.05;
+}
+
+.hero .lede {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--cream-soft);
+    max-width: 520px;
+    margin-bottom: 36px;
+}
+
+.hero .ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+/* Social proof pod CTA */
+.hero .proof {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+}
+.hero .proof-item .num {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+.hero .proof-item .label {
+    font-size: 12px;
+    color: var(--cream-mute);
+    letter-spacing: 0.04em;
+}
+
+/* -------- HERO PRAWA STRONA: placeholder na zdjęcie -------- */
+/* INSTRUKCJA: zamień div.hero-photo na <img src="twoje-zdjecie.jpg"> */
+.hero-photo {
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+.hero-photo::before {
+    content: '';
+}
+/* Badge "Ostre Cięcie" */
+.hero-photo .badge {
+    position: absolute;
+    bottom: 20px; left: 20px; right: 20px;
+    background: rgba(10, 9, 7, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.hero-photo .badge .icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    color: var(--bg);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.hero-photo .badge .info .t {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--cream);
+}
+.hero-photo .badge .info .s {
+    font-size: 12px;
+    color: var(--cream-soft);
+}
+
+@media (max-width: 880px) {
+    .hero .container { grid-template-columns: 1fr; gap: 48px; }
+    .hero { padding: 64px 0 48px; }
+    .hero-photo { max-width: 400px; }
+}
+
+
+/* ============================================================
+   SEKCJA: DLACZEGO ANF
+   ============================================================ */
+.why {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+}
+.why .head {
+    text-align: center;
+    margin-bottom: 64px;
+}
+.why h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    max-width: 720px;
+    margin: 16px auto 16px;
+}
+.why .sub {
+    color: var(--cream-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.why-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: border-color 0.3s;
+}
+.why-card:hover { border-color: var(--gold); }
+.why-card .icon {
+    width: 48px; height: 48px;
+    background: var(--gold-glow);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 22px;
+}
+.why-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.why-card p {
+    font-size: 14px;
+    color: var(--cream-soft);
+    line-height: 1.6;
+}
+
+@media (max-width: 880px) {
+    .why-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   SEKCJA: O DANIELU (MANIFEST)
+   ============================================================ */
+.manifest {
+    padding: 100px 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.manifest .container {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: center;
+}
+
+/* INSTRUKCJA: zamień na <img src="daniel.jpg"> */
+.manifest .photo {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg) 100%);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    color: var(--cream-mute);
+    font-size: 13px;
+}
+.manifest .photo::before { content: ''; }
+
+.manifest .pre {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+.manifest h2 {
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+.manifest p {
+    font-size: 17px;
+    color: var(--cream-soft);
+    line-height: 1.75;
+    margin-bottom: 16px;
+    max-width: 540px;
+}
+.manifest .signed {
+    margin-top: 28px;
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--gold);
+}
+
+@media (max-width: 880px) {
+    .manifest .container { grid-template-columns: 1fr; gap: 40px; }
+}
+
+
+/* ============================================================
+   SEKCJA: TRZY FILARY
+   ============================================================ */
+.filary {
+    padding: 100px 0;
+}
+.filary .head {
+    text-align: center;
+    margin-bottom: 64px;
+}
+.filary h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    max-width: 700px;
+    margin: 16px auto 16px;
+}
+.filary .sub {
+    color: var(--cream-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.pillar:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* Środkowy filar wyróżniony */
+.pillar.featured {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+}
+.pillar.featured h3,
+.pillar.featured .course-name { color: var(--bg); }
+.pillar.featured .pillar-label { color: rgba(10,9,7,0.6); }
+.pillar.featured .pillar-tag { color: rgba(10,9,7,0.7); }
+.pillar.featured .course-days { color: rgba(10,9,7,0.5); }
+.pillar.featured .course-row { border-color: rgba(10,9,7,0.15); }
+.pillar.featured .price-val { color: var(--bg); }
+.pillar.featured .price-desc { color: rgba(10,9,7,0.5); }
+.pillar.featured .star { color: var(--bg-card); }
+
+.pillar-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+.pillar h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.pillar-tag {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--cream-soft);
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+.course-list { list-style: none; margin-bottom: 24px; }
+.course-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+.course-row:last-child { border-bottom: none; }
+.course-name { color: var(--cream); }
+.star { color: var(--gold); margin-right: 4px; }
+.course-days {
+    font-size: 11px;
+    color: var(--cream-mute);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.pillar .price {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+.pillar.featured .price { border-color: rgba(10,9,7,0.15); }
+.price-val {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+}
+.price-desc {
+    font-size: 11px;
+    color: var(--cream-mute);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   SEKCJA: SYGNATURY (szczegóły szkoleń)
+   ============================================================ */
+.sygnatury {
+    padding: 100px 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line);
+}
+.sygnatury .head {
+    text-align: center;
+    margin-bottom: 64px;
+}
+.sygnatury h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    max-width: 720px;
+    margin: 16px auto 16px;
+}
+
+.sig-card {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: border-color 0.3s;
+}
+.sig-card:hover { border-color: var(--gold); }
+.sig-card:last-child { margin-bottom: 0; }
+
+/* INSTRUKCJA: zamień .sig-visual na <img> z efektem pracy */
+.sig-visual {
+    background: linear-gradient(135deg, rgba(201,169,97,0.15) 0%, var(--bg-elevated) 100%);
+    min-height: 360px;
+    display: grid;
+    place-items: end start;
+    padding: 28px;
+    position: relative;
+}
+.sig-visual .num {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 120px;
+    color: var(--gold);
+    opacity: 0.8;
+    line-height: 0.85;
+}
+
+.sig-body {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.sig-body .pre {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+.sig-body h3 {
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+.sig-body p {
+    font-size: 15px;
+    color: var(--cream-soft);
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+.sig-body ul {
+    list-style: none;
+    margin-bottom: 28px;
+}
+.sig-body li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--cream);
+    line-height: 1.5;
+}
+.sig-body li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 13px;
+    width: 14px; height: 1.5px;
+    background: var(--gold);
+}
+
+.sig-body .actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.sig-body .price-inline {
+    font-size: 14px;
+    color: var(--cream-soft);
+}
+.sig-body .price-inline strong {
+    color: var(--cream);
+}
+
+@media (max-width: 880px) {
+    .sig-card { grid-template-columns: 1fr; }
+    .sig-visual { min-height: 200px; }
+    .sig-body { padding: 28px; }
+}
+
+
+/* ============================================================
+   SEKCJA: TERMINY
+   ============================================================ */
+.terminy {
+    padding: 100px 0;
+}
+.terminy .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+.terminy h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+}
+
+.t-list { border-top: 1px solid var(--line); }
+.t-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 180px 120px;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.t-row:hover {
+    background: var(--bg-card);
+    padding-left: 16px;
+}
+
+.t-row .date .day {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+.t-row .date .when {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.t-row .title {
+    font-size: 17px;
+    font-weight: 600;
+}
+.t-row .title .star { color: var(--gold); margin-right: 4px; }
+
+.t-row .filar {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-mute);
+    font-weight: 600;
+}
+.t-row .spots {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+}
+.t-row .spots.few { color: #E0A040; }
+
+@media (max-width: 880px) {
+    .t-row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+
+/* ============================================================
+   SEKCJA: SALON TAILOR
+   ============================================================ */
+.tailor {
+    padding: 100px 0;
+    background: linear-gradient(160deg, #1a1508 0%, #0e0d08 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+/* Dekoracyjne okręgi */
+.tailor::before, .tailor::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+}
+.tailor::before { width: 500px; height: 500px; top: -200px; right: -100px; }
+.tailor::after  { width: 400px; height: 400px; top: -100px; right: 0; }
+
+.tailor .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+}
+.tailor h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.tailor p {
+    font-size: 17px;
+    color: var(--cream-soft);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 480px;
+}
+.tailor .price-big {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+.tailor .price-big .val {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.03em;
+}
+.tailor .price-big .desc {
+    color: var(--cream-soft);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.steps-box {
+    background: var(--gold-glow);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px;
+}
+.step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+.step:last-child { border-bottom: none; }
+.step .s-num {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+}
+.step h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.step p {
+    font-size: 13px;
+    color: var(--cream-soft);
+    margin: 0;
+    max-width: none;
+    line-height: 1.5;
+}
+
+@media (max-width: 880px) {
+    .tailor .container { grid-template-columns: 1fr; gap: 40px; }
+}
+
+
+/* ============================================================
+   SEKCJA: FAQ
+   ============================================================ */
+.faq {
+    padding: 100px 0;
+}
+.faq .head {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.faq h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    margin: 16px auto 0;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+.faq-item.open { border-color: var(--gold); }
+
+.faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cream);
+}
+.faq-q .plus {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gold-glow);
+    border: 1px solid var(--line);
+    color: var(--gold);
+    display: grid; place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+.faq-item.open .faq-q .plus {
+    transform: rotate(45deg);
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+}
+
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 24px;
+    color: var(--cream-soft);
+    line-height: 1.7;
+    font-size: 15px;
+}
+.faq-item.open .faq-a {
+    max-height: 500px;
+    padding: 0 24px 22px;
+}
+
+
+/* ============================================================
+   SEKCJA: KONTAKT / CTA
+   ============================================================ */
+.kontakt {
+    padding: 120px 0;
+    text-align: center;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line);
+    position: relative;
+}
+.kontakt::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 3px;
+    background: var(--gold);
+}
+.kontakt h2 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    max-width: 800px;
+    margin: 16px auto 20px;
+}
+.kontakt p {
+    font-size: 18px;
+    color: var(--cream-soft);
+    max-width: 520px;
+    margin: 0 auto 36px;
+}
+.kontakt .ctas {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+}
+
+.contact-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+    max-width: 720px;
+    margin: 0 auto;
+}
+.contact-row .item { text-align: left; }
+.contact-row .c-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-mute);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.contact-row .c-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cream);
+}
+.contact-row a:hover { color: var(--gold); }
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 56px 0 28px;
+    color: var(--cream-mute);
+    font-size: 13px;
+}
+footer .row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+}
+footer .f-logo {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+}
+footer .f-desc {
+    line-height: 1.6;
+    max-width: 300px;
+}
+footer h5 {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+footer ul { list-style: none; }
+footer li { margin-bottom: 8px; }
+footer a:hover { color: var(--cream); }
+footer .legal {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--cream-mute);
+}
+
+@media (max-width: 768px) {
+    footer .row { grid-template-columns: 1fr; gap: 32px; }
+}
+
+
+/* ============================================================
+   ANIMACJE WEJŚCIA
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+
+<!-- ============================================================
+     NAWIGACJA
+     Zmień linki href="#..." na prawdziwe, jeśli robisz podstrony
+     ============================================================ -->
+<nav>
+    <div class="row">
+        <a href="#" class="nav-logo">
+            <span class="mark">ANF</span>
+            <span class="divider"></span>
+            <span class="text">
+                <span class="t1">Akademia</span>
+                <span class="t2">Niezwykłego <em>Fryzjera</em></span>
+            </span>
+        </a>
+        <ul>
+            <li><a href="#filary">Program</a></li>
+            <li><a href="#sygnatury">Sygnatury</a></li>
+            <li><a href="#terminy">Terminy</a></li>
+            <li><a href="#indywidualne">Indywidualne</a></li>
+            <li><a href="#tailor">Salon Tailor</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a href="#kontakt" class="btn btn-gold">Zapisz się <span class="arrow">→</span></a>
+    </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+     ZMIEŃ: zdjęcie, tekst, liczby w social proof
+     ============================================================ -->
+<section class="hero">
+    <div class="container">
+        <div>
+            <div class="pre">Akademia Niezwykłego Fryzjera · Poznań</div>
+            <h1>
+                Uczę fryzjerów jak <span class="accent">nie popełniać</span> błędów, które sam popełniłem.
+            </h1>
+            <p class="lede">
+                Daniel Kaczmarczyk — 15 lat w zawodzie, 13 z własnym salonem Mixtura, uczestnik programu Ostre Cięcie (2015), student psychologii. Prowadzę szkolenia dla fryzjerów, którzy chcą iść dalej. Loki, siwizna, korekty, pielęgnacja, marketing i komunikacja z klientem.
+            </p>
+            <div class="ctas">
+                <a href="#terminy" class="btn btn-gold">Zobacz terminy <span class="arrow">→</span></a>
+                <a href="#filary" class="btn btn-outline">Program szkoleń</a>
+            </div>
+
+            <!-- SOCIAL PROOF — zmień liczby na aktualne -->
+            <div class="proof">
+                <div class="proof-item">
+                    <div class="num">2015</div>
+                    <div class="label">Uczestnik Ostrego Cięcia</div>
+                </div>
+                <div class="proof-item">
+                    <div class="num">704k</div>
+                    <div class="label">Wyświetleń top wideo</div>
+                </div>
+                <div class="proof-item">
+                    <div class="num">4.8k</div>
+                    <div class="label">Obserwujących TikTok</div>
+                </div>
+                <div class="proof-item">
+                    <div class="num">4.9★</div>
+                    <div class="label">Google / Booksy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZDJĘCIE HERO — zamień div na <img> -->
+        <div class="hero-photo" style="background: url('hero.png') center/cover no-repeat;">
+            <div class="badge">
+                <div class="icon">▶</div>
+                <div class="info">
+                    <div class="t">Daniel Kaczmarczyk — uczestnik Ostrego Cięcia 2015</div>
+                    <div class="s">15 lat w zawodzie · właściciel salonu Mixtura · student psychologii · edukator MWD</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     DLACZEGO ANF
+     Zmień ikony (emoji / SVG) i teksty
+     ============================================================ -->
+<section class="why" id="dlaczego">
+    <div class="container">
+        <div class="head">
+            <span class="tag">Dlaczego ANF</span>
+            <h2>Szkolenia, które zostają z Tobą <span class="accent serif italic">na dłużej</span></h2>
+            <p class="sub">Każde zaprojektowane tak, żebyś wyszedł z wiedzą, którą wykorzystasz w salonie już następnego dnia.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="icon">👥</div>
+                <h4>Kameralne grupy</h4>
+                <p>6–8 osób w grupie. Każdy dostaje indywidualną uwagę i korektę od Daniela w trakcie części praktycznej.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="icon">🎯</div>
+                <h4>Praktyka na modelkach</h4>
+                <p>Prawdziwe włosy, prawdziwe wyzwania. Bez główek w próżni — ćwiczysz na żywych włosach z klientkami.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="icon">📜</div>
+                <h4>Certyfikat ukończenia</h4>
+                <p>Każdy uczestnik dostaje certyfikat gotowy do portfolio i prezentacji klientom w salonie.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="icon">🗺️</div>
+                <h4>Poznań + cała Polska</h4>
+                <p>Szkolenia otwarte w salonie Mixtura w centrum Poznania. Salon Tailor — dojeżdżam do Ciebie.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="icon">💬</div>
+                <h4>Indywidualne podejście</h4>
+                <p>Dopasowuję poziom i tempo. Niezależnie, czy dopiero zaczynasz, czy chcesz doszlifować konkretną technikę.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="icon">✂️</div>
+                <h4>Praktyk uczy praktyków</h4>
+                <p>Codziennie pracuję w salonie z prawdziwymi klientkami. Uczę tego, co naprawdę działa — nie teorii zza biurka.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     O DANIELU — MANIFEST
+     Zmień zdjęcie i tekst
+     ============================================================ -->
+<section class="manifest">
+    <div class="container">
+        <div class="photo" style="background: url('daniel.jpg') center/cover no-repeat;"></div>
+        <div>
+            <div class="pre">Prowadzący</div>
+            <h2>Wszystkiego musiałem nauczyć się <span class="accent serif italic">sam</span>.</h2>
+            <p>
+                Piętnaście lat w zawodzie, trzynaście z własnym salonem Mixtura w Poznaniu. W 2015 roku wziąłem udział w programie Ostre Cięcie — to doświadczenie pokazało mi, jak wiele zależy nie tylko od techniki, ale od umiejętności pracy pod presją i komunikacji z klientem.
+            </p>
+            <p>
+                Aktualnie studiuję psychologię, bo wierzę, że dobry fryzjer to nie tylko nożyczki i farba — to przede wszystkim umiejętność słuchania i rozumienia ludzi. Jako edukator MWD Dystrybucja szkolę fryzjerów w całej Polsce z koloryzacji, pielęgnacji i włosów kręconych.
+            </p>
+            <p>
+                W Akademii ANF uczę tak, jak chciałbym, żeby ktoś nauczył mnie dziesięć lat temu. Z konkretem, który sprawdza się w salonie. Bez ściemy, za to z ciepłem i zrozumieniem, że każdy z nas jest gdzie indziej na swojej drodze.
+            </p>
+            <div class="signed">— Daniel</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     TRZY FILARY
+     Zmień nazwy szkoleń, ceny, opisy
+     ============================================================ -->
+<section class="filary" id="filary">
+    <div class="container">
+        <div class="head">
+            <span class="tag">Program rozwoju</span>
+            <h2>Cztery <span class="accent serif italic">filary</span>, jedna logika rozwoju.</h2>
+            <p class="sub">Od fundamentów po markę osobistą. Niezależnie od tego, gdzie jesteś dzisiaj — znajdziesz tu kolejny krok.</p>
+        </div>
+
+        <div class="pillar-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <!-- FILAR 1 -->
+            <article class="pillar reveal">
+                <div class="pillar-label">Filar I</div>
+                <h3>Fundament</h3>
+                <p class="pillar-tag">Wiedza, której nie nauczy Cię szkoła</p>
+                <ul class="course-list">
+                    <li class="course-row"><span class="course-name">Diagnoza włosa + pielęgnacja salonowa i spa</span><span class="course-days">1 DZIEŃ</span></li>
+                    <li class="course-row"><span class="course-name">Kolorymetria — wprowadzenie z koloryzacji</span><span class="course-days">1 DZIEŃ</span></li>
+                </ul>
+                <div class="price">
+                    <span class="price-val">650 zł</span>
+                    <span class="price-desc">brutto (~528 netto)</span>
+                </div>
+            </article>
+
+            <!-- FILAR 2 -->
+            <article class="pillar reveal">
+                <div class="pillar-label">Filar II</div>
+                <h3>Warsztat</h3>
+                <p class="pillar-tag">Stajesz się samodzielna z każdą klientką</p>
+                <ul class="course-list">
+                    <li class="course-row"><span class="course-name">Siwizna z klasą</span><span class="course-days">1 DZIEŃ</span></li>
+                    <li class="course-row"><span class="course-name">Rozjaśnianie i blondy</span><span class="course-days">1 DZIEŃ</span></li>
+                    <li class="course-row"><span class="course-name">Trwała ondulacja i podnoszenie od nasady</span><span class="course-days">1 DZIEŃ</span></li>
+                </ul>
+                <div class="price">
+                    <span class="price-val">750 zł</span>
+                    <span class="price-desc">brutto (~610 netto)</span>
+                </div>
+            </article>
+
+            <!-- FILAR 3 — wyróżniony -->
+            <article class="pillar featured reveal">
+                <div class="pillar-label">Filar III · Sygnatury</div>
+                <h3>Sygnatura</h3>
+                <p class="pillar-tag">Robisz tak, że klientka mówi o Tobie znajomym</p>
+                <ul class="course-list">
+                    <li class="course-row"><span class="course-name"><span class="star">★</span>Loki bez chaosu</span><span class="course-days">1 DZIEŃ</span></li>
+                    <li class="course-row"><span class="course-name"><span class="star">★</span>Ratunek dla koloru — korekty</span><span class="course-days">1 DZIEŃ</span></li>
+                    <li class="course-row"><span class="course-name"><span class="star">★</span>Air touch i nowoczesne rozjaśnianie</span><span class="course-days">1 DZIEŃ</span></li>
+                </ul>
+                <div class="price">
+                    <span class="price-val">950 zł</span>
+                    <span class="price-desc">brutto (~772 netto)</span>
+                </div>
+            </article>
+
+            <!-- FILAR 4 — Marka -->
+            <article class="pillar reveal">
+                <div class="pillar-label">Filar IV</div>
+                <h3>Marka</h3>
+                <p class="pillar-tag">Buduj markę osobistą i zarabiaj więcej</p>
+                <ul class="course-list">
+                    <li class="course-row"><span class="course-name"><span class="star">★</span>Konsultacja, marketing, cena, klient</span><span class="course-days">1 DZIEŃ</span></li>
+                </ul>
+                <div class="price">
+                    <span class="price-val">650 zł</span>
+                    <span class="price-desc">brutto (~528 netto)</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SYGNATURY — szczegóły trzech flagowych szkoleń
+     Zmień opisy, bullet pointy, ceny
+     ============================================================ -->
+<section class="sygnatury" id="sygnatury">
+    <div class="container">
+        <div class="head">
+            <span class="tag">Sygnatury ANF</span>
+            <h2>Trzy specjalizacje, których w Polsce <span class="accent serif italic">uczy się rzadko</span>.</h2>
+        </div>
+
+        <!-- SYGNATURA 1: LOKI -->
+        <div class="sig-card reveal">
+            <div class="sig-visual"><span class="num">01</span></div>
+            <div class="sig-body">
+                <div class="pre">Sygnatura I</div>
+                <h3>Loki bez <span class="accent serif italic">chaosu</span></h3>
+                <p>Polska kręconych nie umie. Strzyże je jak proste, suszy szczotką, klientka chowa je w kucyk. Po tym szkoleniu wiesz, jak strzyc na sucho, diagnozować typ loka i prowadzić klientkę kręconą jako stałą, dochodową usługę.</p>
+                <ul>
+                    <li>Strzyżenie na sucho — autorska metoda Daniela</li>
+                    <li>Diagnoza typu loka 2A–4C i protokół pielęgnacji</li>
+                    <li>Plopping, scrunching, refreshing — czego uczyć klientkę w domu</li>
+                    <li>Wycena usługi i sprzedaż klientce, która myśli, że ma „zniszczone włosy"</li>
+                </ul>
+                <div class="actions">
+                    <a href="#kontakt" class="btn btn-gold">Zarezerwuj miejsce <span class="arrow">→</span></a>
+                    <span class="price-inline"><strong>950 zł brutto</strong> (~772 netto) · indywidualnie od 2 500 zł</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYGNATURA 2: KOREKTY -->
+        <div class="sig-card reveal">
+            <div class="sig-visual" style="background: linear-gradient(135deg, rgba(80,60,40,0.2) 0%, var(--bg-elevated) 100%);"><span class="num">02</span></div>
+            <div class="sig-body">
+                <div class="pre">Sygnatura II</div>
+                <h3>Ratunek dla <span class="accent serif italic">koloru</span></h3>
+                <p>Najlepsza recenzja w Google: „uratował moje włosy po innym salonie". Po tym szkoleniu wiesz, jak zdiagnozować problem, dobrać strategię, wycenić korektę i porozmawiać z klientką, która płakała przed wejściem do salonu.</p>
+                <ul>
+                    <li>Diagnostyka koloru — co widzi twoje oko, czego nie widzi klientka</li>
+                    <li>Algorytm: pigment vs repigmentacja vs dekoloryzacja</li>
+                    <li>Wycena korekty — kiedy „1,5x cena podstawowa", kiedy „indywidualnie"</li>
+                    <li>Komunikacja z klientką po traumie od innego salonu</li>
+                </ul>
+                <div class="actions">
+                    <a href="#kontakt" class="btn btn-gold">Zarezerwuj miejsce <span class="arrow">→</span></a>
+                    <span class="price-inline"><strong>950 zł brutto</strong> (~772 netto) · indywidualnie od 2 500 zł</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYGNATURA 3: AIR TOUCH -->
+        <div class="sig-card reveal">
+            <div class="sig-visual" style="background: linear-gradient(135deg, rgba(180,160,120,0.15) 0%, var(--bg-elevated) 100%);"><span class="num">03</span></div>
+            <div class="sig-body">
+                <div class="pre">Sygnatura III</div>
+                <h3>Air touch i nowoczesne <span class="accent serif italic">rozjaśnianie</span></h3>
+                <p>Air touch, balayage, foilyage — techniki, które klientki widzą na Instagramie i przynoszą do salonu jako inspirację. Po tym szkoleniu wiesz, jak je wykonać, dobrać technikę do efektu i struktury włosa, i jak to wycenić.</p>
+                <ul>
+                    <li>Air touch — pełna technika krok po kroku</li>
+                    <li>Nowoczesne techniki rozjaśniania na modelkach</li>
+                    <li>Dobór techniki pod oczekiwany rezultat klientki</li>
+                    <li>Każda osoba pracuje na modelce (lub dwie na jednej)</li>
+                </ul>
+                <div class="actions">
+                    <a href="#kontakt" class="btn btn-gold">Zarezerwuj miejsce <span class="arrow">→</span></a>
+                    <span class="price-inline"><strong>950 zł brutto</strong> (~772 netto) · indywidualnie od 2 500 zł</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYGNATURA 4: MARKETING & MARKA -->
+        <div class="sig-card reveal">
+            <div class="sig-visual" style="background: linear-gradient(135deg, rgba(201,169,97,0.25) 0%, var(--bg-elevated) 100%);"><span class="num">04</span></div>
+            <div class="sig-body">
+                <div class="pre">Sygnatura IV · Filar IV</div>
+                <h3>Konsultacja, marketing, cena, <span class="accent serif italic">klient</span></h3>
+                <p>Fryzjerzy świetnie strzyżą, ale nie umieją o tym mówić. Nie umieją wyceniać, nie umieją odmawiać, nie umieją budować marki w socjalach. Po tym szkoleniu wiesz, jak prowadzić konsultację, podnieść ceny bez utraty klientek i tworzyć treści, które sprzedają. Prowadzi Daniel — student psychologii i praktyk z 700k+ wyświetleń na TikToku.</p>
+                <ul>
+                    <li>Konsultacja z klientką w 7 minut — algorytm rozmowy</li>
+                    <li>Trudna klientka — typologia i język, który działa</li>
+                    <li>Podwyżka cen — kiedy, jak, co powiedzieć</li>
+                    <li>Social media od zera — profil, reels, zdjęcia prac, storytelling</li>
+                    <li>Odgrywanie sytuacji, analiza case'ów, praca na telefonach uczestników</li>
+                </ul>
+                <div class="actions">
+                    <a href="#kontakt" class="btn btn-gold">Zarezerwuj miejsce <span class="arrow">→</span></a>
+                    <span class="price-inline"><strong>650 zł brutto</strong> (~528 netto)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="terminy" id="terminy">
+    <div class="container">
+        <div class="head">
+            <div>
+                <span class="tag">Najbliższe terminy</span>
+                <h2>Sezon <span class="accent serif italic">2026</span></h2>
+            </div>
+        </div>
+
+        <div class="t-list">
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Niedziela</span><div class="when">21 czerwca</div></div>
+                <div class="title">Diagnoza włosa + pielęgnacja salonowa i spa</div>
+                <div class="filar">Filar I · 650 zł (~528 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Poniedziałek</span><div class="when">22 czerwca</div></div>
+                <div class="title">Kolorymetria — wprowadzenie z koloryzacji</div>
+                <div class="filar">Filar I · 650 zł (~528 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Niedziela</span><div class="when">5 lipca</div></div>
+                <div class="title">Siwizna z klasą</div>
+                <div class="filar">Filar II · 750 zł (~610 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Poniedziałek</span><div class="when">6 lipca</div></div>
+                <div class="title"><span class="star">★</span>Loki bez chaosu</div>
+                <div class="filar">Filar III · 950 zł (~772 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Poniedziałek</span><div class="when">13 lipca</div></div>
+                <div class="title"><span class="star">★</span>Air touch i nowoczesne rozjaśnianie</div>
+                <div class="filar">Filar III · 950 zł (~772 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Poniedziałek</span><div class="when">27 lipca</div></div>
+                <div class="title">Konsultacja, marketing, cena, klient</div>
+                <div class="filar">Filar IV · 650 zł (~528 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Niedziela</span><div class="when">9 sierpnia</div></div>
+                <div class="title">Trwała ondulacja i podnoszenie od nasady</div>
+                <div class="filar">Filar II · 750 zł (~610 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Poniedziałek</span><div class="when">10 sierpnia</div></div>
+                <div class="title"><span class="star">★</span>Ratunek dla koloru — korekty</div>
+                <div class="filar">Filar III · 950 zł (~772 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+            <div class="t-row reveal">
+                <div class="date"><span class="day">Niedziela</span><div class="when">6 września</div></div>
+                <div class="title">Rozjaśnianie i blondy</div>
+                <div class="filar">Filar II · 750 zł (~610 netto)</div>
+                <div class="spots">8 wolnych miejsc</div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 48px;">
+            <a href="#kontakt" class="btn btn-gold">Zarezerwuj swoje miejsce <span class="arrow">→</span></a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SZKOLENIA INDYWIDUALNE I SALONOWE
+     ============================================================ -->
+<section class="tailor" id="indywidualne" style="background: var(--bg-card); border-top: 1px solid var(--line); border-bottom: none;">
+    <div class="container" style="display:block; max-width:960px;">
+        <div style="text-align:center; margin-bottom:48px;">
+            <span class="tag">Szkolenia indywidualne i salonowe</span>
+            <h2 style="margin-top:20px; text-align:center;">Szkolenie <span class="accent serif italic">szyte na miarę</span></h2>
+            <p style="max-width:600px; margin:16px auto 0; text-align:center; font-size:17px; color:var(--cream-soft);">Jednodniowe szkolenie — temat do uzgodnienia z dowolnej oferty ANF. Dojeżdżam do Twojego salonu lub szkolimy w Mixturze w Poznaniu.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:20px; margin-bottom:32px;">
+            <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:16px; padding:28px 24px; text-align:center;">
+                <div style="font-size:12px; color:var(--gold); font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:16px;">1–3 osoby</div>
+                <div style="font-size:36px; font-weight:700; color:var(--gold); letter-spacing:-0.02em; margin-bottom:4px;">2 500 zł</div>
+                <div style="font-size:13px; color:var(--cream-mute);">brutto (~2 033 netto)</div>
+            </div>
+            <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:16px; padding:28px 24px; text-align:center;">
+                <div style="font-size:12px; color:var(--gold); font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:16px;">4–5 osób</div>
+                <div style="font-size:36px; font-weight:700; color:var(--gold); letter-spacing:-0.02em; margin-bottom:4px;">3 000 zł</div>
+                <div style="font-size:13px; color:var(--cream-mute);">brutto (~2 439 netto)</div>
+            </div>
+            <div style="background:var(--bg-elevated); border:1px solid var(--line); border-radius:16px; padding:28px 24px; text-align:center;">
+                <div style="font-size:12px; color:var(--gold); font-weight:700; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:16px;">6–8 osób</div>
+                <div style="font-size:36px; font-weight:700; color:var(--gold); letter-spacing:-0.02em; margin-bottom:4px;">3 500 zł</div>
+                <div style="font-size:13px; color:var(--cream-mute);">brutto (~2 846 netto)</div>
+            </div>
+        </div>
+
+        <div style="text-align:center; font-size:14px; color:var(--cream-soft); margin-bottom:32px;">
+            Dojazd do 100 km od Poznania w cenie. Powyżej: 1,50 zł brutto/km. Temat szkolenia do uzgodnienia.
+        </div>
+        <div style="text-align:center;">
+            <a href="#kontakt" class="btn btn-gold">Zapytaj o termin indywidualny <span class="arrow">→</span></a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SALON TAILOR — audyt + 2 dni dla całego zespołu
+     ============================================================ -->
+<section class="tailor" id="tailor">
+    <div class="container">
+        <div>
+            <span class="tag">Salon Tailor · Premium</span>
+            <h2 style="margin-top:20px;">Salon <span class="accent serif italic">Tailor</span></h2>
+            <p>Pełna diagnoza Twojego salonu i zespołu. Audyt online, spersonalizowany program dwudniowy pod konkretne luki, szkolenie u Ciebie na miejscu, follow-up online miesiąc później. Jedyny produkt w ofercie ANF, który obejmuje cały proces — od diagnozy po sprawdzenie efektów.</p>
+
+            <div style="margin: 28px 0; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display:flex; align-items:baseline; gap:18px;">
+                <span style="font-size:52px; font-weight:700; color:var(--gold); letter-spacing:-0.03em;">5 500 zł</span>
+                <span style="font-size:14px; color:var(--cream-soft); line-height:1.5;">brutto (~4 472 netto)<br>audyt + 2 dni + follow-up<br>cały zespół, dojazd do 100 km w cenie</span>
+            </div>
+
+            <a href="#kontakt" class="btn btn-white">Umów rozmowę o Tailorze <span class="arrow">→</span></a>
+        </div>
+
+        <div class="steps-box">
+            <div class="step">
+                <div class="s-num">I</div>
+                <div>
+                    <h4>Audyt wstępny</h4>
+                    <p>Rozmowa na Google Meet, 60–90 min. Cennik, oferta, próbki prac, problemy zespołu.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="s-num">II</div>
+                <div>
+                    <h4>Diagnoza i program</h4>
+                    <p>Spersonalizowany plan 2-dniowy pod konkretne luki — nie gotowiec.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="s-num">III</div>
+                <div>
+                    <h4>Szkolenie u Ciebie</h4>
+                    <p>Dwa dni w Twoim salonie, cały zespół, modelki z Waszego otoczenia.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="s-num">IV</div>
+                <div>
+                    <h4>Follow-up</h4>
+                    <p>Konsultacja online 30 min, miesiąc po szkoleniu — sprawdzamy, co weszło.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     FAQ
+     Zmień pytania i odpowiedzi
+     ============================================================ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <div class="head">
+            <span class="tag">FAQ</span>
+            <h2>Zanim <span class="accent serif italic">napiszesz</span></h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">Jestem po szkole fryzjerskiej — czy szkolenia są dla mnie?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Tak. Filar I (Fundament) jest pod osoby z 0–2 lat w zawodzie. Zaczniesz od diagnozy włosa i kolorymetrii, a potem zdecydujesz, czy idziesz dalej w Warsztat.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Na jakich produktach pracujecie?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Akademia ANF współpracuje z MWD Dystrybucja, więc pracujemy na profesjonalnych produktach z ich portfolio (m.in. NIKA). Wiedza jest tłumaczona uniwersalnie — przeniesiesz ją na inne marki.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Czy zapewniacie modelki?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Tak. Przy szkoleniach otwartych modelki są zapewnione lub główki treningowe. Przy Salon Tailor — modelki ze strony salonu klienta.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Ile osób jest w grupie?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Od 6 do 8. Wystarczająco, żeby była energia i wymiana doświadczeń, ale nie tyle, żeby ginąć w tłumie.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Co dostaję po szkoleniu?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Materiały edukacyjne (druk + PDF), certyfikat ukończenia z miejscem na logo partnerów, obiad, dostęp do zamkniętej grupy WhatsApp absolwentów ANF. Po miesiącu Daniel kontaktuje się z uczestnikami, żeby sprawdzić postępy.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Czy są zniżki za polecenie?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Za każdą poleconą osobę, która się zapisze, dostajesz 100 zł brutto zniżki na następne szkolenie. Jeśli jesteś właścicielem salonu i polecisz minimum 4 osoby ze swojego zespołu na jedno szkolenie — Ty dołączasz do szkolenia z Filaru I lub II za darmo.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Jak wygląda rezygnacja?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Przy zapisie pobieramy zadatek 50% ceny szkolenia. Rezygnacja do 14 dni przed szkoleniem — pełny zwrot zadatku. Poniżej 14 dni lub nieobecność bez uprzedzenia — zadatek przepada. Jeśli nie zbierze się minimalna grupa (4 osoby), proponujemy inny termin lub zwracamy pełną wpłatę.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Czy wystawiasz fakturę?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Tak — faktura VAT na firmę lub imienna. Wielu właścicieli rozlicza szkolenia jako koszt rozwoju zawodowego.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Gdzie odbywają się szkolenia?<span class="plus">+</span></button>
+                <div class="faq-a"><p>Szkolenia otwarte w salonie Mixtura, ul. Kochanowskiego 28/101, Poznań (blisko Dworca Głównego, dobry dojazd komunikacją, parking miejski płatny). Szkolenia indywidualne i salonowe — u Ciebie, w całej Polsce (dojazd do 100 km w cenie, powyżej 1,50 zł/km). Adres i szczegóły dostajesz mailem 7 dni przed szkoleniem.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     KONTAKT / CTA
+     Zmień e-mail, telefon, handle IG
+     ============================================================ -->
+<section class="kontakt" id="kontakt">
+    <div class="container">
+        <span class="tag">Zapis na szkolenie</span>
+        <h2>Wybierz termin, napisz parę zdań o sobie — <span class="accent serif italic">wracam tego samego dnia</span>.</h2>
+        <p>Najszybciej dotrzesz do mnie mailem lub na Instagramie.</p>
+        <div class="ctas">
+            <a href="mailto:niezwyklyfryzjer@gmail.com" class="btn btn-gold">Napisz e-mail <span class="arrow">→</span></a>
+            <a href="https://instagram.com/niezwykly_fryzjer" class="btn btn-outline" target="_blank">Instagram</a>
+            <a href="https://tiktok.com/@niezwykly_fryzjer" class="btn btn-outline" target="_blank">TikTok</a>
+        </div>
+        <div class="contact-row">
+            <div class="item">
+                <div class="c-label">E-mail</div>
+                <div class="c-value"><a href="mailto:niezwyklyfryzjer@gmail.com">niezwyklyfryzjer@gmail.com</a></div>
+            </div>
+            <div class="item">
+                <div class="c-label">Instagram</div>
+                <div class="c-value"><a href="https://instagram.com/niezwykly_fryzjer" target="_blank">@niezwykly_fryzjer</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div>
+                <div class="f-logo">ANF</div>
+                <p class="f-desc">Akademia Niezwykłego Fryzjera — edukacja fryzjerska prowadzona przez Daniela Kaczmarczyka. Praktyk uczy praktyków. Poznań i cała Polska.</p>
+            </div>
+            <div>
+                <h5>Program</h5>
+                <ul>
+                    <li><a href="#filary">Fundament</a></li>
+                    <li><a href="#filary">Warsztat</a></li>
+                    <li><a href="#filary">Sygnatura</a></li>
+                    <li><a href="#indywidualne">Indywidualne</a></li>
+                    <li><a href="#tailor">Salon Tailor</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Social</h5>
+                <ul>
+                    <li><a href="https://instagram.com/niezwykly_fryzjer" target="_blank">Instagram</a></li>
+                    <li><a href="https://tiktok.com/@niezwykly_fryzjer" target="_blank">TikTok</a></li>
+                    <li><a href="https://salonmixtura.pl" target="_blank">Salon Mixtura</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Kontakt</h5>
+                <ul>
+                    <li>niezwyklyfryzjer@gmail.com</li>
+                    <li>Poznań, ul. Kochanowskiego 28/101</li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal">
+            <span>© 2026 Akademia Niezwykłego Fryzjera · Daniel Kaczmarczyk</span>
+            <span>Polityka prywatności · Regulamin</span>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     SKRYPTY — FAQ akordeon + animacje wejścia
+     ============================================================ -->
+<script>
+// FAQ — klik otwiera/zamyka
+document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+    });
+});
+
+// Reveal on scroll — elementy z klasą .reveal pojawiają się przy scrollowaniu
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('in');
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
